@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1422">
+  <meta name="description" content="在浏览器中求解二维 Euler 方程，观察黎曼问题中的激波、接触间断与流动结构。支持密度、纹影、等值线及结果导出。">
+  <title>Riemann Lab · 二维黎曼问题实验台</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Riemann Lab 首页"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Riemann<span class="brand-light"> Lab</span><small>COMPUTATIONAL FLUID DYNAMICS</small></span></a>
+    <div class="header-links"><span class="local-badge">计算在你的设备上运行</span><a class="quiet-link" href="./riemann-lab-source.zip" download>下载源码</a></div>
+  </header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">从初始间断到复杂流动</p><h1>二维黎曼问题<span>实验台</span></h1></div>
+      <p class="intro-note">给定四个初始状态，推进 Euler 方程。<br>观察激波、接触间断与旋涡结构如何演化。</p>
+    </section>
+    <div class="workspace">
+      <section class="visual-panel" aria-label="计算结果可视化">
+        <div class="visual-topbar"><div><span class="section-eyebrow">FLOW FIELD</span><h2 id="view-title">密度场 <span>ρ</span></h2></div><div class="time-badge">t = <strong id="plot-time">0.0000</strong></div></div>
+        <div class="view-tabs" role="tablist" aria-label="选择可视化变量">
+          <button role="tab" aria-selected="true" class="view-tab active" data-view="density">密度</button>
+          <button role="tab" aria-selected="false" class="view-tab" data-view="schlieren">纹影</button>
+          <button role="tab" aria-selected="false" class="view-tab" data-view="contour">等值线</button>
+          <button role="tab" aria-selected="false" class="view-tab" data-view="pressure">压力</button>
+          <button role="tab" aria-selected="false" class="view-tab" data-view="speed">速度</button>
+        </div>
+        <div class="plot-wrap"><canvas id="flow-canvas" width="900" height="870" aria-label="二维流场，横轴 x 纵轴 y，范围均为零到一"></canvas><div id="plot-placeholder" class="plot-placeholder">正在初始化求解器…</div></div>
+        <div class="colorbar-area"><span id="colorbar-min">—</span><canvas id="colorbar" width="600" height="14" aria-label="当前场的颜色标尺"></canvas><span id="colorbar-max">—</span><span class="colorbar-label" id="colorbar-label">ρ · 逐帧色标</span></div>
+        <div class="visual-footer"><p id="view-explanation">颜色表示无量纲密度，显示当前计算网格上的解。</p><div class="export-buttons"><button class="text-button" id="export-png" disabled>保存 PNG</button><button class="text-button" id="export-data" disabled>导出数据</button></div></div>
+      </section>
+      <aside class="controls-panel" aria-label="模拟参数与状态">
+        <div class="panel-heading"><h2>设置实验</h2><span class="method-tag">2D EULER</span></div>
+        <label class="field-label" for="case-select">初始条件</label>
+        <div class="select-wrap"><select id="case-select"><option value="riemann6">Configuration 6 · 四接触间断</option><option value="riemann3">Configuration 3 · 四激波</option><option value="sod">Sod 激波管 · 一维验证</option></select></div>
+        <p class="field-help" id="case-description">四象限密度与切向速度间断，形成卷吸结构。</p>
+        <div class="field-heading"><label class="field-label" for="grid-select">网格分辨率</label><span id="cell-count">16,384 单元</span></div>
+        <div class="select-wrap"><select id="grid-select"><option value="64">64 × 64 · 快速预览</option><option value="128" selected>128 × 128 · 推荐起点</option><option value="256">256 × 256 · 更多细节</option><option value="512">512 × 512 · 较长计算</option></select></div>
+        <div class="parameter-row"><div><label class="field-label" for="target-time">终止时间</label><input id="target-time" type="number" min="0.01" max="0.6" step="0.01" value="0.45" inputmode="decimal"></div><div><label class="field-label" for="cfl-input">CFL 数</label><input id="cfl-input" type="number" min="0.1" max="0.5" step="0.05" value="0.40" inputmode="decimal"></div></div>
+        <p class="config-hint">更改参数后从初始状态重新计算。</p>
+        <div class="run-controls"><button id="run-button" class="primary-button" disabled><span id="run-icon" aria-hidden="true">▶</span><span id="run-label">开始计算</span></button><button id="reset-button" class="reset-button" aria-label="重置计算" title="重置计算" disabled>↺</button></div>
+        <div id="status-line" class="status-line" role="status" aria-live="polite">正在准备</div>
+        <div class="progress-track" role="progressbar" aria-label="计算进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill"></div></div>
+        <div class="progress-caption"><span id="progress-description">物理时间推进</span><span id="progress-percent">0%</span></div>
+        <div class="metrics-grid"><div><span>当前时间</span><strong id="metric-time">0.0000</strong></div><div><span>时间步数</span><strong id="metric-steps">0</strong></div><div><span>求解耗时</span><strong id="metric-elapsed">0.0 <small>s</small></strong></div><div><span title="每秒推进的单元数，按接受的完整时间步计算，不含绘图">计算速度</span><strong id="metric-rate">— <small>Mcells/s</small></strong></div></div>
+        <div class="health-box"><div><span>最小密度 ρ<sub>min</sub></span><strong id="min-density">—</strong></div><div><span>最小压力 p<sub>min</sub></span><strong id="min-pressure">—</strong></div><div><span>最大 Mach 数</span><strong id="max-mach">—</strong></div><div><span title="域内质量变化加上累计向外边界通量的绝对残差">质量平衡残差</span><strong id="mass-balance">—</strong></div><p id="solver-health">密度与压力将随计算更新。</p></div>
+        <p class="performance-note" id="performance-note">128² 适合先看整体演化。加密网格会同时增加单步工作量和时间步数。</p>
+      </aside>
+    </div>
+    <section class="notes-section" aria-label="算例和方法说明">
+      <details class="note-card" id="initial-details"><summary><span><span class="note-icon" aria-hidden="true">▦</span>初始状态与算例</span><span class="summary-plus" aria-hidden="true">+</span></summary><div class="details-body"><p id="initial-description">每个象限内为常值状态，分界位于 x = 0.5、y = 0.5。</p><div class="table-scroll"><table><thead><tr><th>区域</th><th>ρ</th><th>u</th><th>v</th><th>p</th></tr></thead><tbody id="initial-states"></tbody></table></div><p class="small-note">坐标原点在左下角。区域 [0, 1] × [0, 1]；γ = 1.4；边界采用零梯度外流条件。所有量均为无量纲值。</p><p class="small-note">四象限算例参考：<a class="reference-link" href="https://www.math.umd.edu/~tadmor/centralstation/KT_2D_Riemann.NMPDEs02.pdf" target="_blank" rel="noopener noreferrer">Kurganov &amp; Tadmor (2002)</a>。实现所用通量与该文的方法不同。</p></div></details>
+      <details class="note-card"><summary><span><span class="note-icon" aria-hidden="true">∂</span>数值方法与结果边界</span><span class="summary-plus" aria-hidden="true">+</span></summary><div class="details-body"><p><strong>有限体积法</strong>求解二维可压缩 Euler 方程，采用 MUSCL 重构、HLLC 通量和二阶 SSP Runge–Kutta 时间推进。CFL 条件控制时间步长。</p><p>原参考图使用 1500² 网格，本页默认 128²，展示主要流动结构。较粗网格和数值耗散会抹平接触间断及细小卷吸；增加分辨率可能揭示新结构，也会改变小尺度形态。</p><p><strong>没有黏性、湍流模型或自适应网格。</strong>屏幕上的纹影由密度梯度计算；等值线来自当前密度场。它们用于理解解的结构，不能代替网格收敛性验证，也不保证逐像素复现原图。</p><p>求解器检查密度和压力的物理可接受性；必要时回退数值通量或缩小时间步，并在状态栏报告。数据导出保留网格、初始条件和求解时间，方便独立复核。</p></div></details>
+    </section>
+    <footer class="site-footer"><span>Riemann Lab <span class="footer-divider">/</span> 把流动算出来，也把方法看清楚。</span><span>Web Worker · Float64 求解 · Canvas 可视化</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

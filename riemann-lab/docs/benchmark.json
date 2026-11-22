@@ -1,0 +1,95 @@
+{
+  "generatedAt": "2026-11-22T22:30:26.012Z",
+  "environment": {
+    "runtime": "v24.22.3",
+    "platform": "linux",
+    "architecture": "x64",
+    "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+    "logicalCpusVisible": 9,
+    "memoryGB": 9.733650207519531
+  },
+  "methodology": "One solver thread; JIT warm-up discarded; times exclude initialization, diagnostics, rendering, worker transfer, and export. Cell updates count a full accepted time step, including both Runge–Kutta stages. Server measurements are not predictions for an iPad or laptop browser.",
+  "repeats": 3,
+  "measurements": [
+    {
+      "nx": 64,
+      "ny": 64,
+      "caseId": "riemann6",
+      "tEnd": 0.1,
+      "cfl": 0.4,
+      "steps": 59,
+      "seconds": 0.08928268799999999,
+      "millionCellUpdatesPerSecond": 2.7067285429399264,
+      "minDensity": 0.5498881325278261,
+      "minPressure": 0.2823646966610932,
+      "massBalanceError": 5.9847959921199845e-15,
+      "rejectedSteps": 0,
+      "fallbackFaces": 0,
+      "samplesSeconds": [
+        0.107816622,
+        0.08928268799999999,
+        0.08767714000000001
+      ]
+    },
+    {
+      "nx": 128,
+      "ny": 128,
+      "caseId": "riemann6",
+      "tEnd": 0.1,
+      "cfl": 0.4,
+      "steps": 119,
+      "seconds": 0.6920441869999999,
+      "millionCellUpdatesPerSecond": 2.817299872789771,
+      "minDensity": 0.4353453291280906,
+      "minPressure": 0.22287030160728838,
+      "massBalanceError": -4.6889575555653096e-15,
+      "rejectedSteps": 0,
+      "fallbackFaces": 0,
+      "samplesSeconds": [
+        0.6920441869999999,
+        0.736370533,
+        0.6810581010000001
+      ]
+    },
+    {
+      "nx": 256,
+      "ny": 256,
+      "caseId": "riemann6",
+      "tEnd": 0.1,
+      "cfl": 0.4,
+      "steps": 241,
+      "seconds": 5.449325564,
+      "millionCellUpdatesPerSecond": 2.89837261776786,
+      "minDensity": 0.3307542998445254,
+      "minPressure": 0.16723933482200123,
+      "massBalanceError": -5.3981125125446283e-14,
+      "rejectedSteps": 0,
+      "fallbackFaces": 0,
+      "samplesSeconds": [
+        5.460891447,
+        5.449325564,
+        5.349465280999999
+      ]
+    },
+    {
+      "nx": 512,
+      "ny": 512,
+      "caseId": "riemann6",
+      "tEnd": 0.1,
+      "cfl": 0.4,
+      "steps": 489,
+      "seconds": 43.798144343000004,
+      "millionCellUpdatesPerSecond": 2.9268001629499993,
+      "minDensity": 0.26165720711236995,
+      "minPressure": 0.13390008905483372,
+      "massBalanceError": -6.419170750504577e-14,
+      "rejectedSteps": 0,
+      "fallbackFaces": 0,
+      "samplesSeconds": [
+        43.228864820000005,
+        43.798144343000004,
+        44.10403146899999
+      ]
+    }
+  ]
+}

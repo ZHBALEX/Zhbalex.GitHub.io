@@ -1,0 +1,102 @@
+{
+  "generatedAt": "2026-11-22T22:30:50.449Z",
+  "runtime": "v24.22.3",
+  "note": "Numerical checks, not a claim of research validation or original-image reproduction.",
+  "tests": [
+    {
+      "name": "Uniform state invariance",
+      "pass": true,
+      "maxFieldError": 0,
+      "maxConservedStateError": 0,
+      "steps": 27
+    },
+    {
+      "name": "Sod shock tube exact-density comparison and grid refinement",
+      "pass": true,
+      "tEnd": 0.2,
+      "exactReference": "8-point subcell average",
+      "grids": [
+        {
+          "nx": 64,
+          "l1DensityError": 0.006791865351205694,
+          "steps": 74
+        },
+        {
+          "nx": 128,
+          "l1DensityError": 0.0033544028726262996,
+          "steps": 145
+        },
+        {
+          "nx": 256,
+          "l1DensityError": 0.0016478862430074925,
+          "steps": 286
+        }
+      ]
+    },
+    {
+      "name": "x-y permutation invariance",
+      "pass": true,
+      "maxTransposedFieldError": 0
+    },
+    {
+      "name": "Periodic total conservation and smooth advection refinement",
+      "pass": true,
+      "tEnd": 0.2,
+      "grids": [
+        {
+          "nx": 16,
+          "l1DensityError": 0.0007863952568309225,
+          "maxConservedDrift": 7.216449660063518e-16
+        },
+        {
+          "nx": 32,
+          "l1DensityError": 0.0002395529819951205,
+          "maxConservedDrift": 1.0547118733938987e-15
+        },
+        {
+          "nx": 64,
+          "l1DensityError": 0.00006174242409207384,
+          "maxConservedDrift": 6.106226635438361e-16
+        }
+      ]
+    },
+    {
+      "name": "2-D quadrant positivity and open-boundary mass balance",
+      "pass": true,
+      "cases": [
+        {
+          "caseId": "riemann6",
+          "nx": 64,
+          "tEnd": 0.45,
+          "steps": 272,
+          "minDensity": 0.3147216442256505,
+          "minPressure": 0.15842556939581207,
+          "massBalanceError": 1.9984014443252818e-15,
+          "rejectedSteps": 0,
+          "fallbackFaces": 0
+        },
+        {
+          "caseId": "riemann3",
+          "nx": 64,
+          "tEnd": 0.3,
+          "steps": 204,
+          "minDensity": 0.138,
+          "minPressure": 0.02900000000000001,
+          "massBalanceError": -1.2212453270876722e-15,
+          "rejectedSteps": 0,
+          "fallbackFaces": 0
+        }
+      ]
+    },
+    {
+      "name": "Strong double-rarefaction HLLE fallback",
+      "pass": true,
+      "tEnd": 0.1,
+      "minDensity": 0.03212714459177592,
+      "minPressure": 0.005222165750197905,
+      "fallbackFaces": 48,
+      "rejectedSteps": 0,
+      "massBalanceError": 2.220446049250313e-16
+    }
+  ]
+}
