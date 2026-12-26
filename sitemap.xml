@@ -23,4 +23,11 @@
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
+  <url><loc>https://zhbalex.github.io/cv/</loc></url>
+  <url><loc>https://zhbalex.github.io/lab/</loc></url>
+  <url><loc>https://zhbalex.github.io/lab/research.html</loc></url>
+  <url><loc>https://zhbalex.github.io/lab/people.html</loc></url>
+  <url><loc>https://zhbalex.github.io/lab/publications.html</loc></url>
+  <url><loc>https://zhbalex.github.io/lab/news.html</loc></url>
+  <url><loc>https://zhbalex.github.io/lab/contact.html</loc></url>
 </urlset>

@@ -1,29 +1,98 @@
-<!DOCTYPE html>
-<html lang="{{ site.lang | default: 'en-US' }}">
-  {% include head.html %}
-  <body>
-    {% include site-nav.html %}
-    {% include back-to-top.html %}
-
-    <div class="wrapper">
-      {% include profile.html %}
-
-      <main>
-        {{ content }}
-
-        {% if site.enable_last_update %}
-        <small>Last Update:
-          <script>
-            const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-            const modiDate = new Date(document.lastModified);
-            document.write(modiDate.getDate() + ". " + monthNames[modiDate.getMonth()] + " " + modiDate.getFullYear());
-          </script>
-        </small>
-        {% endif %}
-      </main>
-
-      {% include footer.html %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ site.title }} · Underwater Propulsion · {{ site.affiliation }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <meta name="keywords" content="{{ site.keywords }}">
+  <link rel="canonical" href="{{ site.url }}/">
+  <meta property="og:title" content="{{ site.title }} · {{ site.affiliation }}">
+  <meta property="og:description" content="{{ site.description }}">
+  <meta property="og:image" content="{{ site.url }}/assets/flow/school.jpg">
+  <link rel="icon" href="assets/flow/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/flow/home.css">
+  <script defer src="assets/flow/home.js"></script>
+</head>
+<body id="home">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+  </svg>
+  <main>
+  <div class="cover">
+    <header class="mast wrap">
+      <a class="brand" href="#home"><img src="assets/flow/mark.svg" alt="">{{ site.title }}</a>
+      <nav aria-label="Main">
+        <a href="#publications">Selected work</a>
+        <a href="lab/index.html" aria-label="UVA Lab, Flow Simulation Research Group">UVA Lab <svg><use href="#external"/></svg></a>
+        <a href="cv/">CV <svg><use href="#external"/></svg></a>
+        <a href="mailto:{{ site.email }}">Email <svg><use href="#external"/></svg></a>
+      </nav>
+    </header>
+    <section class="profile wrap" id="research" aria-labelledby="name">
+      <div id="about">
+        <p class="kicker">{{ site.position }} <span>·</span> <a href="{{ site.affiliation_link }}">{{ site.affiliation }}</a></p>
+        <h1 id="name">Underwater<br><em>propulsion</em></h1>
+        <p class="lead">I use high-speed video, 3D reconstruction and fluid simulations to study how swimming animals and bio-inspired propulsors generate thrust.</p>
+        <a id="show-film" href="assets/flow/propulsion.mp4" aria-haspopup="dialog">
+          <span class="play"><svg><use href="#play"/></svg></span>From video to CFD <small>0:18</small>
+        </a>
+      </div>
+      <figure>
+        <video id="swim" width="960" height="440" controls muted loop playsinline preload="none"
+          poster="assets/flow/school.jpg" src="assets/flow/school.mp4" aria-label="Picar_Post rendering of four swimmers in a vertical diamond formation. Translucent grey and blue surfaces show solver Q values of 11 and 55."></video>
+        <figcaption>
+          <i>Fig. 1</i> <span class="case">Wakes in a four-fish school</span>
+          <span class="levels" aria-label="Q isosurfaces in solver units"><span class="outer">Q = 11</span><span class="inner">Q = 55</span></span>
+          <button type="button" hidden aria-label="Play animation" aria-controls="swim"><svg><use href="#play"/></svg></button>
+        </figcaption>
+      </figure>
+    </section>
+  </div>
+  <section id="publications" class="wrap" aria-labelledby="work">
+    <div class="section-head">
+      <h2 id="work">Selected work</h2>
+      <a href="{{ site.google_scholar }}">Google Scholar <svg><use href="#external"/></svg></a>
     </div>
-    <script src="{{ '/assets/js/scale.fix.js' | relative_url }}"></script>
-  </body>
+    <ol>
+      <li>
+        <a href="https://sites.google.com/g.ucla.edu/recovor/seminars/2026-archive">
+          <p>Talk <span>·</span> 2026</p>
+          <h3>Hydrodynamic Effects of School Size in Canonical Large Fish Schools</h3>
+          <div>ReCoVor Seminar Series</div>
+          <svg><use href="#external"/></svg>
+        </a>
+      </li>
+      {% for paper in site.data.scholar_publications.items limit:1 %}
+      <li>
+        <a href="{{ paper.url | escape }}">
+          <p>Publication <span>·</span> {{ paper.year | escape }}</p>
+          <h3>{{ paper.title | escape }}</h3>
+          <div>{{ paper.venue | escape | replace: 'Annals of biomedical engineering', 'Annals of Biomedical Engineering' }}</div>
+          <svg><use href="#external"/></svg>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  </main>
+  <footer class="wrap">
+    <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+    <a href="{{ site.github_link }}">GitHub <svg><use href="#external"/></svg></a>
+    <a href="{{ site.linkedin }}">LinkedIn <svg><use href="#external"/></svg></a>
+  </footer>
+  <dialog aria-labelledby="film-title" aria-describedby="note">
+    <header>
+      <h2 id="film-title">Orca propulsion</h2>
+      <button aria-label="Close film" type="button" autofocus><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    </header>
+    <video id="film" width="864" height="486" controls muted playsinline preload="none"
+      poster="assets/flow/wake.jpg" src="assets/flow/propulsion.mp4"
+      aria-label="An orca traced from video, a fitted mesh and the simulated wake"></video>
+    <div class="stages"><span>Video</span> → <span>Outline</span> → <span>3D mesh</span> → <span>CFD</span></div>
+    <p id="note">The mesh is aligned approximately with the footage. The wake shows simulated Q isosurfaces at 50 (grey) and 250 (blue) on a separate time scale.</p>
+  </dialog>
+</body>
 </html>

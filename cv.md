@@ -1,23 +1,30 @@
 ---
-layout: default
-title: CV
+layout: archive
+title: Curriculum vitae
 permalink: /cv/
 ---
 
-## Curriculum Vitae
+**{{ site.title }}** · [{{ site.email }}](mailto:{{ site.email }}) · [Google Scholar]({{ site.google_scholar }})
 
-<div class="cv-actions">
-  <a class="button-link" href="{{ '/CV/CV_Haobo_Zhao_2024.pdf' | relative_url }}" target="_blank" rel="noopener">Open PDF</a>
-  <a class="button-link" href="{{ '/CV/CV_Haobo_Zhao_2024.pdf' | relative_url }}" download>Download CV</a>
-</div>
+## Education
 
-<div class="pdf-preview">
-  <iframe
-    src="{{ '/CV/CV_Haobo_Zhao_2024.pdf' | relative_url }}#view=FitH"
-    title="Haobo Zhao CV PDF preview">
-  </iframe>
-</div>
+- **{{ site.affiliation }}** · PhD student
+- **Johns Hopkins University** · Master’s in Mechanical Engineering, 2025
+- **Southern Illinois University** · BS in Aviation Technologies, 2023
+- **Shenyang Aerospace University** · Bachelor’s in Aircraft Propulsion Engineering, 2023
 
-<p class="pdf-fallback">
-  If the preview does not load, <a href="{{ '/CV/CV_Haobo_Zhao_2024.pdf' | relative_url }}" target="_blank" rel="noopener">open the PDF in a new tab</a>.
-</p>
+## Research experience
+
+**University of Virginia** · Flow Simulation Research Group, joined in 2025. Fish schooling and swimming hydrodynamics with Haibo Dong.
+
+**Johns Hopkins University** · Computational modelling of pancreatic duct flows with Rajat Mittal and Jung-Hee Seo.
+
+## Selected work
+
+- [Hydrodynamic Effects of School Size in Canonical Large Fish Schools](https://sites.google.com/g.ucla.edu/recovor/seminars/2026-archive) · ReCoVor, 2026
+- [Non-invasive Assessment of Pancreatic Duct Hypertension Using Computational Flow Modeling](https://doi.org/10.1007/s10439-026-04018-8) · Annals of Biomedical Engineering, 2026
+- [Computational Modeling of Pancreatic Duct Flows for a Novel Non-invasive Diagnosis of Chronic Pancreatitis](https://meetings.aps.org/Meeting/DFD24/Session/ZC16.10) · APS Division of Fluid Dynamics, 2024
+
+## Archive
+
+[Previous CV (PDF)](../CV/CV_Haobo_Zhao_2024.pdf) · The archived document lists my earlier University of Virginia affiliation.

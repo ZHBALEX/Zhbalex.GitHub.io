@@ -1,19 +1,21 @@
 ---
-layout: simple
+layout: archive
 title: Biography
 permalink: /biography/
 ---
 
-## Biography
+I am a PhD student at [{{ site.affiliation }}]({{ site.affiliation_link }}). I use computational fluid dynamics to study how swimming animals generate thrust, shed vortices and interact with one another’s wakes.
 
-I am a master's student in Mechanical Engineering at Johns Hopkins University. My work combines computational fluid dynamics, biofluid mechanics, and scientific computing in the Flow Physics and Computational Lab, where I am advised by [Dr. Rajat Mittal](https://me.jhu.edu/faculty/rajat-mittal/) and [Dr. Jung-Hee Seo](https://engineering.jhu.edu/fsag/people/faculty/jung_hee_seo/).
+I joined the [Flow Simulation Research Group](../lab/index.html) at the University of Virginia in 2025. My work on fish schooling compares the effects of group size and arrangement on swimming performance.
 
-My current research focuses on pancreatic duct flow and the development of integrated computational tools to help identify chronic pancreatitis associated with pancreatic ductal hypertension. The work connects MRI-based reconstruction, geometric analysis, CFD simulation, pressure prediction, and physics-informed learning.
+At Johns Hopkins University, I studied mechanical engineering with [Rajat Mittal](https://me.jhu.edu/faculty/rajat-mittal/) and [Jung-Hee Seo](https://engineering.jhu.edu/fsag/people/faculty/jung_hee_seo/). My master’s research combined medical imaging, geometric modelling and CFD to estimate pressure in the pancreatic duct.
 
-Before Johns Hopkins, I completed my undergraduate studies at [Southern Illinois University](https://siu.edu) and [Shenyang Aerospace University](https://en.sau.edu.cn), specializing in Aircraft Powerplant Engineering. My training covered fluid dynamics, energy systems, mechanical design, and hands-on propulsion engine assembly and maintenance.
+I completed my undergraduate studies at [Southern Illinois University](https://siu.edu) and [Shenyang Aerospace University](https://en.sau.edu.cn), studying aviation technologies and aircraft propulsion engineering.
+
+## Sketches of Qingdao
 
 <div class="image-grid">
-  <img src="{{ '/Appendix/Sketches/Building_QDChurch.jpg' | relative_url }}" alt="Qingdao church sketch">
-  <img src="{{ '/Appendix/Sketches/Building_QDgov.jpg' | relative_url }}" alt="Qingdao government building sketch">
-  <img src="{{ '/Appendix/Sketches/Building_QDhouse.jpg' | relative_url }}" alt="Qingdao house sketch">
+  <img src="{{ '/Appendix/Sketches/Building_QDChurch.jpg' | relative_url }}" alt="Church in Qingdao">
+  <img src="{{ '/Appendix/Sketches/Building_QDgov.jpg' | relative_url }}" alt="Government building in Qingdao">
+  <img src="{{ '/Appendix/Sketches/Building_QDhouse.jpg' | relative_url }}" alt="House in Qingdao">
 </div>

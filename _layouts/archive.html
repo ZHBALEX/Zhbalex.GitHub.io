@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ page.title }} · {{ site.title }} · {{ site.affiliation }}</title>
+  <link rel="stylesheet" href="../assets/flow/home.css">
+  <link rel="icon" href="../assets/flow/mark.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="mast wrap archive-nav">
+    <a class="brand" href="../"><img src="../assets/flow/mark.svg" alt="">{{ site.title }}</a>
+    <a href="../">← Home</a>
+  </header>
+  <main class="archive wrap">
+    <p class="kicker">{{ site.title }}</p>
+    <h1>{{ page.title }}</h1>
+    {{ content }}
+  </main>
+  <footer class="wrap"><a href="../#research">Research</a><a href="../#publications">Selected work</a><a href="../lab/index.html">UVA Lab</a></footer>
+</body>
+</html>

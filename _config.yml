@@ -1,29 +1,29 @@
 # Basic Information 
 title: Haobo Zhao
-position: MSE Mechanical Engineering Student
-affiliation: Johns Hopkins University
-affiliation_link: https://www.jhu.edu/
+position: PhD Student
+affiliation: Dartmouth College
+affiliation_link: https://home.dartmouth.edu/
 # affiliation_logo: ./assets/img/whiting.logo.horizontal.white.svg
 # affiliation_logo: ./assets/img/wse.svg
 email: hzhao67@jhu.edu
 
 # Search Engine Optimization (SEO)
-keywords: Haobo Zhao, computational fluid dynamics, CFD, biofluid mechanics, pancreatic duct flow, Johns Hopkins University
+keywords: Haobo Zhao, underwater propulsion, computational fluid dynamics, fish schooling, vortex dynamics, Dartmouth College
 url: https://zhbalex.github.io
-description: Haobo Zhao is a mechanical engineering master's student at Johns Hopkins University working on computational fluid dynamics, biofluid mechanics, pancreatic duct flow, and scientific computing.
+description: Haobo Zhao studies underwater propulsion using high-speed imaging, 3D reconstruction, and computational fluid dynamics.
 
 # The option is used to enable the Illinois template.
-enable_hopkins_logo: true
+enable_hopkins_logo: false
 
 # The option is used to show the last update time.
 enable_last_update: false
 
 # Links
 link_type: icon #text/icon
-google_scholar: https://scholar.google.com/citations?view_op=list_works&hl=en&hl=en&user=Itqka-wAAAAJ
+google_scholar: https://scholar.google.com/citations?user=Itqka-wAAAAJ
 github_link: https://github.com/ZHBALEX/
 linkedin: https://www.linkedin.com/in/haobo-zhao-035529229
-cv_link: /CV/CV_Haobo_Zhao_2024.pdf
+cv_link: /cv/
 
 # Images 
 # avatar: https://img.yliu.me/avatar_new.jpg
@@ -44,6 +44,7 @@ clustrmaps_id: CJD8XwsJhSyQ6sbsU-Gw0cNcUlbah7KW3xvHN2QlwW0
 
 # The following files will be removed from the generated website.
 exclude:
+  - docs/agent-loop
   - build.sh
   - Gemfile
   - Gemfile.lock
