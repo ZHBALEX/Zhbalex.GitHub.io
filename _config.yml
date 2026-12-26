@@ -1,16 +1,18 @@
 # Basic Information 
 title: Haobo Zhao
 position: PhD Student
-affiliation: Dartmouth College
-affiliation_link: https://home.dartmouth.edu/
+affiliation: University of Virginia
+affiliation_link: https://www.virginia.edu/
+advisor: Dr. Haibo Dong
+advisor_link: https://engineering.virginia.edu/faculty/haibo-dong
 # affiliation_logo: ./assets/img/whiting.logo.horizontal.white.svg
 # affiliation_logo: ./assets/img/wse.svg
 email: hzhao67@jhu.edu
 
 # Search Engine Optimization (SEO)
-keywords: Haobo Zhao, underwater propulsion, computational fluid dynamics, fish schooling, vortex dynamics, Dartmouth College
+keywords: Haobo Zhao, University of Virginia, Flow Simulation Research Group, underwater propulsion, computational fluid dynamics, fish schooling, vortex dynamics
 url: https://zhbalex.github.io
-description: Haobo Zhao studies underwater propulsion using high-speed imaging, 3D reconstruction, and computational fluid dynamics.
+description: Haobo Zhao is a PhD student in mechanical engineering at the University of Virginia. He studies underwater propulsion and fish schooling with Dr. Haibo Dong.
 
 # The option is used to enable the Illinois template.
 enable_hopkins_logo: false

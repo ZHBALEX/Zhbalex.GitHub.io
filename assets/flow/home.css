@@ -25,6 +25,8 @@ a svg{width:14px;height:14px;margin-top:-3px}
 #name{font-size:clamp(65px,6.75vw,94px);letter-spacing:-.042em;line-height:.92;margin:25px 0}
 #name em{display:inline-block;color:var(--accent);font-weight:400;letter-spacing:-.034em}
 .lead{max-width:435px;width:95%;font-size:clamp(16px,1.28vw,18px);line-height:1.58;color:#364f65;text-wrap:pretty}
+.lead a{color:var(--accent);text-decoration:underline;text-decoration-color:#b5cddd;text-underline-offset:3px}
+.lead a:hover{text-decoration-color:currentColor}
 #show-film{width:fit-content;gap:13px;margin-top:32px;color:var(--accent);font-size:15px}
 .play,button{display:inline-grid;place-items:center;border-radius:50%;border:1px solid var(--rule)}
 .play{width:42px;height:42px;background:var(--ink);border:0;color:white}
